@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Slicing Python - Visual Dinamis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', 'Monaco', monospace;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(20, 20, 35, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #61dafb;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a0a0b0;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        /* Input string */
+        .string-input-area {
+            background: #1a1a2a;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .input-group-horizontal {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .input-group-horizontal .input-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            color: #aaa;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            background: #0a0a12;
+            border: 1px solid #3a3a5a;
+            color: #ffd966;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #61dafb;
+        }
+
+        button {
+            background: #61dafb;
+            color: #1a1a2a;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            font-family: monospace;
+        }
+
+        button:hover {
+            background: #4fa8c7;
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Visualisasi String dengan Kotak */
+        .string-visual {
+            background: #0a0a12;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 2px solid #3a3a5a;
+            overflow-x: auto;
+        }
+
+        .string-label {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .char-grid {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            min-width: fit-content;
+        }
+
+        .char-card {
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .index-top {
+            background: #1e3a5f;
+            color: #7bc5f5;
+            font-size: 12px;
+            padding: 5px 8px;
+            border-radius: 8px 8px 0 0;
+            font-family: monospace;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .char-box {
+            background: #0d1117;
+            border: 2px solid #3a5a7a;
+            font-size: 32px;
+            font-weight: bold;
+            padding: 15px 10px;
+            text-align: center;
+            color: #ffd966;
+            font-family: monospace;
+            border-radius: 10px;
+            margin: 2px 0;
+            transition: all 0.2s;
+        }
+
+        .index-bottom {
+            background: #5a3a1e;
+            color: #f5a97b;
+            font-size: 12px;
+            padding: 5px 8px;
+            border-radius: 0 0 8px 8px;
+            font-family: monospace;
+            font-weight: bold;
+            margin-top: 2px;
+        }
+
+        .char-box.highlighted {
+            background: #2a5a3a;
+            border-color: #98fb98;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(152, 251, 152, 0.5);
+        }
+
+        /* Controls Slicing */
+        .controls {
+            background: #1a1a2a;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .slice-input {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .slice-input .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .slice-input .input-group label {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .slice-input .input-group input {
+            background: #0a0a12;
+            border: 1px solid #3a3a5a;
+            color: #ffd966;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 16px;
+            width: 80px;
+            text-align: center;
+        }
+
+        /* Result Animation */
+        .result-container {
+            background: #0a0a12;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .result-label {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .result-string {
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: #98fb98;
+            font-family: monospace;
+            background: #000000;
+            padding: 15px;
+            border-radius: 10px;
+            animation: slideIn 0.5s ease-out;
+            word-break: break-all;
+        }
+
+        .slice-expression {
+            font-size: 14px;
+            color: #e0965a;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .highlight {
+            animation: pulse 0.3s ease-in-out;
+        }
+
+        /* Info */
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #1a1a2a;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #aaa;
+            text-align: center;
+        }
+
+        .info code {
+            background: #0a0a12;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #ffd966;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐍 String Slicing di Python</h1>
+        <div class="subtitle">Visualisasi Indeks Positif (atas) & Negatif (bawah)</div>
+
+        <!-- Input String Dinamis -->
+        <div class="string-input-area">
+            <div class="input-group-horizontal">
+                <div class="input-group">
+                    <label>✏️ Edit String (bisa diubah kapan saja)</label>
+                    <input type="text" id="stringInput" value="PYTHON" maxlength="20">
+                </div>
+                <button id="updateStringBtn">🔄 Update String</button>
+            </div>
+        </div>
+
+        <!-- Visualisasi String -->
+        <div class="string-visual">
+            <div class="string-label">📝 String saat ini: <strong id="currentStringLabel" style="color:#ffd966">"PYTHON"</strong></div>
+            <div class="char-grid" id="charGrid"></div>
+        </div>
+
+        <!-- Controls Slicing -->
+        <div class="controls">
+            <div class="slice-input">
+                <div class="input-group">
+                    <label>▶️ start (indeks mulai)</label>
+                    <input type="number" id="startInput" value="1">
+                </div>
+                <div class="input-group">
+                    <label>⏹️ stop (indeks akhir, eksklusif)</label>
+                    <input type="number" id="stopInput" value="4">
+                </div>
+                <div class="input-group">
+                    <label>⚡ step (lompatan)</label>
+                    <input type="number" id="stepInput" value="1">
+                </div>
+                <button id="sliceBtn">✂️ SLICE!</button>
+            </div>
+        </div>
+
+        <!-- Result -->
+        <div class="result-container" id="resultContainer">
+            <div class="result-label">✨ Hasil Slicing</div>
+            <div class="result-string" id="resultString">-</div>
+            <div class="slice-expression" id="sliceExpr">-</div>
+        </div>
+
+        <!-- Info -->
+        <div class="info">
+            <strong>📖 Cara Membaca Indeks:</strong><br>
+            • <strong>Indeks ATAS (biru)</strong> = indeks positif: mulai dari 0 (kiri) sampai (panjang-1)<br>
+            • <strong>Indeks BAWAH (oranye)</strong> = indeks negatif: mulai dari -1 (paling kanan) sampai -panjang (paling kiri)<br>
+            • <strong>Karakter yang TERHILIT</strong> (hijau) = karakter yang masuk dalam hasil slicing<br><br>
+            
+            <code>string[start:stop:step]</code><br>
+            • <code>start</code> : indeks awal (TERMASUK) → default 0<br>
+            • <code>stop</code> : indeks akhir (TIDAK termasuk) → default panjang string<br>
+            • <code>step</code> : lompatan antar karakter → default 1 (bisa negatif untuk membalik)
+            
+            <div class="legend">
+                <div class="legend-item"><div class="legend-color" style="background:#1e3a5f;"></div> Indeks Positif</div>
+                <div class="legend-item"><div class="legend-color" style="background:#5a3a1e;"></div> Indeks Negatif</div>
+                <div class="legend-item"><div class="legend-color" style="background:#2a5a3a;"></div> Karakter Terambil</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentString = "PYTHON";
+
+        // Buat visualisasi grid karakter dengan indeks
+        function buildCharGrid() {
+            const grid = document.getElementById('charGrid');
+            grid.innerHTML = '';
+            
+            for (let i = 0; i < currentString.length; i++) {
+                const charCard = document.createElement('div');
+                charCard.className = 'char-card';
+                charCard.id = `char-card-${i}`;
+                
+                // Indeks positif (atas)
+                const indexTop = document.createElement('div');
+                indexTop.className = 'index-top';
+                indexTop.textContent = `${i}`;
+                
+                // Kotak karakter
+                const charBox = document.createElement('div');
+                charBox.className = 'char-box';
+                charBox.id = `char-box-${i}`;
+                charBox.textContent = currentString[i];
+                
+                // Indeks negatif (bawah)
+                const indexBottom = document.createElement('div');
+                indexBottom.className = 'index-bottom';
+                const negativeIndex = i - currentString.length;
+                indexBottom.textContent = `${negativeIndex}`;
+                
+                charCard.appendChild(indexTop);
+                charCard.appendChild(charBox);
+                charCard.appendChild(indexBottom);
+                grid.appendChild(charCard);
+            }
+            
+            // Update label
+            document.getElementById('currentStringLabel').textContent = `"${currentString}"`;
+        }
+        
+        // Highlight karakter yang terambil dalam slicing
+        function highlightSlicedChars(start, stop, step) {
+            // Reset semua highlight
+            for (let i = 0; i < currentString.length; i++) {
+                const box = document.getElementById(`char-box-${i}`);
+                if (box) box.classList.remove('highlighted');
+            }
+            
+            // Konversi nilai
+            let startNum = (start === undefined || start === '') ? 0 : Number(start);
+            let stopNum = (stop === undefined || stop === '') ? currentString.length : Number(stop);
+            let stepNum = (step === undefined || step === '') ? 1 : Number(step);
+            
+            // Handle step = 0
+            if (stepNum === 0) return;
+            
+            // Konversi indeks negatif ke positif
+            let actualStart = startNum >= 0 ? startNum : currentString.length + startNum;
+            let actualStop = stopNum >= 0 ? stopNum : currentString.length + stopNum;
+            
+            // Highlight berdasarkan step
+            if (stepNum > 0) {
+                for (let i = actualStart; i < actualStop; i += stepNum) {
+                    if (i >= 0 && i < currentString.length) {
+                        const box = document.getElementById(`char-box-${i}`);
+                        if (box) box.classList.add('highlighted');
+                    }
+                }
+            } else {
+                // Step negatif (reverse)
+                for (let i = actualStart; i > actualStop; i += stepNum) {
+                    if (i >= 0 && i < currentString.length) {
+                        const box = document.getElementById(`char-box-${i}`);
+                        if (box) box.classList.add('highlighted');
+                    }
+                }
+            }
+        }
+        
+        // Fungsi slicing (simulasi Python)
+        function pythonSlice(str, start, stop, step) {
+            if (start === undefined || start === null || start === '') start = 0;
+            if (stop === undefined || stop === null || stop === '') stop = str.length;
+            if (step === undefined || step === null || step === '') step = 1;
+            
+            start = Number(start);
+            stop = Number(stop);
+            step = Number(step);
+            
+            if (step === 0) return "Error: step cannot be zero";
+            
+            let result = [];
+            
+            let actualStart = start >= 0 ? start : str.length + start;
+            let actualStop = stop >= 0 ? stop : str.length + stop;
+            
+            if (step > 0) {
+                actualStart = Math.max(0, Math.min(actualStart, str.length));
+                actualStop = Math.max(0, Math.min(actualStop, str.length));
+            } else {
+                actualStart = Math.max(-1, Math.min(actualStart, str.length - 1));
+                actualStop = Math.max(-1, Math.min(actualStop, str.length - 1));
+            }
+            
+            if (step > 0) {
+                for (let i = actualStart; i < actualStop; i += step) {
+                    if (i >= 0 && i < str.length) result.push(str[i]);
+                }
+            } else {
+                for (let i = actualStart; i > actualStop; i += step) {
+                    if (i >= 0 && i < str.length) result.push(str[i]);
+                }
+            }
+            
+            return result.join('');
+        }
+        
+        // Animasi hasil
+        function animateResult(result, expression) {
+            const resultString = document.getElementById('resultString');
+            const sliceExpr = document.getElementById('sliceExpr');
+            const resultContainer = document.getElementById('resultContainer');
+            
+            resultString.style.animation = 'none';
+            resultString.offsetHeight;
+            resultString.style.animation = 'slideIn 0.5s ease-out';
+            
+            resultString.textContent = result === '' ? '(empty string)' : `"${result}"`;
+            sliceExpr.textContent = expression;
+            
+            resultContainer.classList.add('highlight');
+            setTimeout(() => {
+                resultContainer.classList.remove('highlight');
+            }, 300);
+        }
+        
+        // Main slicing function
+        function performSlice() {
+            let start = document.getElementById('startInput').value;
+            let stop = document.getElementById('stopInput').value;
+            let step = document.getElementById('stepInput').value;
+            
+            let startNum = start === '' ? undefined : parseInt(start);
+            let stopNum = stop === '' ? undefined : parseInt(stop);
+            let stepNum = step === '' ? 1 : parseInt(step);
+            
+            // Build expression string
+            let exprStart = (startNum !== undefined && start !== '') ? startNum : '';
+            let exprStop = (stopNum !== undefined && stop !== '') ? stopNum : '';
+            let exprStep = (stepNum !== 1) ? `:${stepNum}` : '';
+            
+            let expression = `'${currentString}'[${exprStart}:${exprStop}${exprStep}]`;
+            
+            let result = pythonSlice(currentString, startNum, stopNum, stepNum);
+            
+            animateResult(result, `${expression} → "${result}"`);
+            
+            // Highlight karakter yang terambil
+            highlightSlicedChars(startNum, stopNum, stepNum);
+        }
+        
+        // Update string
+        function updateString() {
+            const newString = document.getElementById('stringInput').value;
+            if (newString.length === 0) {
+                alert("String tidak boleh kosong!");
+                return;
+            }
+            currentString = newString.toUpperCase(); // Biar konsisten uppercase
+            document.getElementById('stringInput').value = currentString;
+            
+            // Rebuild visualisasi
+            buildCharGrid();
+            
+            // Reset highlight dan update hasil slicing
+            performSlice();
+        }
+        
+        // Event listeners
+        document.getElementById('updateStringBtn').addEventListener('click', updateString);
+        document.getElementById('sliceBtn').addEventListener('click', performSlice);
+        
+        // Enter key support
+        document.getElementById('stringInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') updateString();
+        });
+        
+        ['startInput', 'stopInput', 'stepInput'].forEach(id => {
+            document.getElementById(id).addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') performSlice();
+            });
+        });
+        
+        // Initial build
+        buildCharGrid();
+        performSlice();
+    </script>
+</body>
+</html>
